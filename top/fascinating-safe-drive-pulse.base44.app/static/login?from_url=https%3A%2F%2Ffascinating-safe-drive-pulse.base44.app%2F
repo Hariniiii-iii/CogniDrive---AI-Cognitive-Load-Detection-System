@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <script>
+   self["MonacoEnvironment"] = (function (paths) {
+          return {
+            globalAPI: false,
+            getWorkerUrl : function (moduleId, label) {
+              var result =  paths[label];
+              if (/^((http:)|(https:)|(file:)|(\/\/))/.test(result)) {
+                var currentUrl = String(window.location);
+                var currentOrigin = currentUrl.substr(0, currentUrl.length - window.location.hash.length - window.location.search.length - window.location.pathname.length);
+                if (result.substring(0, currentOrigin.length) !== currentOrigin) {
+                  var js = '/*' + label + '*/importScripts("' + result + '");';
+                  var blob = new Blob([js], { type: 'application/javascript' });
+                  return URL.createObjectURL(blob);
+                }
+              }
+              return result;
+            }
+          };
+        })({
+  "editorWorkerService": "/monacoeditorwork/editor.worker.bundle.js",
+  "typescript": "/monacoeditorwork/ts.worker.bundle.js",
+  "json": "/monacoeditorwork/json.worker.bundle.js",
+  "css": "/monacoeditorwork/css.worker.bundle.js",
+  "html": "/monacoeditorwork/html.worker.bundle.js",
+  "javascript": "/monacoeditorwork/ts.worker.bundle.js",
+  "less": "/monacoeditorwork/css.worker.bundle.js",
+  "scss": "/monacoeditorwork/css.worker.bundle.js",
+  "handlebars": "/monacoeditorwork/html.worker.bundle.js",
+  "razor": "/monacoeditorwork/html.worker.bundle.js"
+});
+  </script>
+  <!-- Runtime config — must load before Vite injects module scripts into <head> -->
+  <script src="/api/frontend-config.js">
+  </script>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <script>
+   tailwind.config = { darkMode: 'class' }
+  </script>
+  <!-- Usercentrics CMP -->
+  <script type="application/javascript">
+   var isBypassEnabled = document.cookie.split(';').some(function(cookie) {
+        return cookie.trim().indexOf('no_cmp=') === 0;
+      });
+      var UC_UI_SUPPRESS_CMP_DISPLAY = isBypassEnabled;
+  </script>
+  <script async="" src="https://accounts.google.com/gsi/client">
+  </script>
+  <meta charset="utf-8"/>
+  <link href="https://media.base44.com/images/public/69c435b1a56d92f0e808efd7/db81e9442_logo.png" rel="icon"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+  <meta content="#000000" name="theme-color"/>
+  <meta content="An AI-powered cognitive monitoring system that tracks driver attentiveness, stress, and behavioral patterns in real-time to enhance road safety." name="description"/>
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="CogniDrive" name="apple-mobile-web-app-title"/>
+  <link href="https://media.base44.com/images/public/69c435b1a56d92f0e808efd7/db81e9442_logo.png" rel="apple-touch-icon"/>
+  <link href="https://fascinating-safe-drive-pulse.base44.app/manifest.json" rel="manifest"/>
+  <title>
+   login | CogniDrive
+  </title>
+  <!-- Open Graph / Facebook -->
+  <meta content="website" property="og:type"/>
+  <meta content="https://fascinating-safe-drive-pulse.base44.app/login?from_url=https%3A%2F%2Ffascinating-safe-drive-pulse.base44.app%2F" property="og:url"/>
+  <meta content="login | CogniDrive" property="og:title"/>
+  <meta content="CogniDrive" property="og:site_name"/>
+  <meta content="An AI-powered cognitive monitoring system that tracks driver attentiveness, stress, and behavioral patterns in real-time to enhance road safety." property="og:description"/>
+  <meta content="https://media.base44.com/images/public/69c435b1a56d92f0e808efd7/db81e9442_logo.png/v1/fill/w_1200,h_630/db81e9442_logo.png" property="og:image"/>
+  <meta content="1200" property="og:image:width"/>
+  <meta content="630" property="og:image:height"/>
+  <meta content="Base44 link preview" property="og:image:alt"/>
+  <!-- Twitter -->
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="https://fascinating-safe-drive-pulse.base44.app/login?from_url=https%3A%2F%2Ffascinating-safe-drive-pulse.base44.app%2F" name="twitter:url"/>
+  <meta content="login | CogniDrive" name="twitter:title"/>
+  <meta content="An AI-powered cognitive monitoring system that tracks driver attentiveness, stress, and behavioral patterns in real-time to enhance road safety." name="twitter:description"/>
+  <meta content="https://media.base44.com/images/public/69c435b1a56d92f0e808efd7/db81e9442_logo.png/v1/fill/w_1200,h_630/db81e9442_logo.png" name="twitter:image"/>
+  <meta content="Base44 link preview" name="twitter:image:alt"/>
+  <script crossorigin="" src="/static/index-nOeLEfXs.js" type="module">
+  </script>
+  <link crossorigin="" href="/static/rolldown-runtime-CMxvf4Kt.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/preload-helper-zJ_50EbN.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/runtime-QtgwY_nV.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/backend-CKnTvK2Z.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/errorReporting-BXA1RlJZ.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/vendor-react-CUzCXWdl.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/vendor-data-CpeAru8i.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/vendor-utils-D1gCJUP_.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/v4-DqR3yzBO.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/axiosClient-DswW2LTv.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/base-C8p9FCR2.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/AuthAPI-BpW2Brl0.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/vendor-ui-D2K2tIQo.js" rel="modulepreload"/>
+  <link crossorigin="" href="/static/index-BBlPGvbj.css" rel="stylesheet"/>
+  <meta content="noindex, nofollow" name="robots"/>
+  <script async="true" data-app-id="69c435b1a56d92f0e808efd7" data-platform-url="https://app.base44.com" src="/static/js/badge.js">
+  </script>
+ </head>
+ <body>
+  <noscript>
+   You need to enable JavaScript to run this app.
+  </noscript>
+  <div id="root">
+  </div>
+ </body>
+</html>
